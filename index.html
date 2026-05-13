@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Sum Service</title>
+</head>
+<body>
+    <h1>Calculator</h1>
+    <input type="number" id="numberA" placeholder="A">
+    <input type="number" id="numberB" placeholder="B">
+    <button onclick="calculateSum()">Add</button>
+    <div id="result"></div>
+
+    <script>
+        async function calculateSum() {
+            const a = document.getElementById('numberA').value;
+            const b = document.getElementById('numberB').value;
+            const resultDiv = document.getElementById('result');
+
+            try {
+                // Здесь мы ПОТОМ заменим localhost на ссылку от Render
+                const url = `http://localhost:3000/sum?a=${a}&b=${b}`;
+                const response = await fetch(url);
+                const data = await response.json();
+                resultDiv.textContent = response.ok ? `Sum: ${data.sum}` : data.error;
+            } catch (e) {
+                resultDiv.textContent = 'Error connecting to server';
+            }
+        }
+    </script>
+</body>
+</html>
